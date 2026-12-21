@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHOV — одежда, к которой возвращаешься</title>
+<meta name="claude:search" content="Демонстрационный интернет-магазин одежды вымышленного бренда SHOV в светлом минималистичном стиле smart casual: молочный фон, белые карточки, бежевые и мягкие серые тона. Сверху крупное название бренда и три вкладки ВЕРХ, НИЗ и ОБУВЬ с плавным бегунком; товары сняты на чистом белом фоне с мягкой тенью, у каждого артикул, цвет, размеры и цена в шекелях. У каждого товара своя страница: большое закреплённое фото с лупой, выбор размера, подробное описание ткани и посадки, подборка «с чем носить». Есть готовые образы и работающая корзина с итоговой суммой.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400&text=%D7%A9%D7%95%D7%91&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap meta">
+    <span>Коллекция 04 «Хамсин» · осень—зима 2026</span>
+    <span class="meta-mid">Тель-Авив</span>
+    <button class="bag" id="bagOpen" aria-label="Открыть корзину">Корзина <span class="bag-n" id="bagN">0</span></button>
+  </div>
+  <div class="wrap mark-row">
+    <a class="mark" href="#verh" aria-label="SHOV — на главную">SHOV<sup lang="he">שוב</sup></a>
+    <p class="motto">Одежда, к&nbsp;которой возвращаешься</p>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Категории">
+  <div class="wrap">
+    <div class="tabs-row">
+      <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
+      <a class="tab" href="#verh" data-cat="verh">
+        <span class="t-num">01</span>
+        <span class="t-name">Верх</span>
+        <span class="t-sub">Трикотаж, худи, футболки</span>
+      </a>
+      <a class="tab" href="#niz" data-cat="niz">
+        <span class="t-num">02</span>
+        <span class="t-name">Низ</span>
+        <span class="t-sub">Джинсы и шорты</span>
+      </a>
+      <a class="tab" href="#obuv" data-cat="obuv">
+        <span class="t-num">03</span>
+        <span class="t-name">Обувь</span>
+        <span class="t-sub">Лоферы, мокасины, кеды</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+  <div id="catalog">
+    <section class="intro" aria-live="polite">
+      <h1 id="catLine"></h1>
+      <dl class="spec" id="catSpec"></dl>
+    </section>
+
+    <section class="grid" id="grid" aria-label="Товары"></section>
+
+    <section class="look" aria-labelledby="lookTitle">
+      <div class="look-head">
+        <h2 id="lookTitle"></h2>
+        <p id="lookNote"></p>
+      </div>
+      <div class="look-row" id="lookRow"></div>
+    </section>
+  </div>
+
+  <!-- Страница товара -->
+  <article class="pd" id="product" hidden aria-labelledby="pvName">
+
+    <div class="pd-grid">
+      <!-- Фото закреплено (position: sticky) внутри своей колонки и отпускается в конце описания -->
+      <div class="pd-media">
+        <figure class="pd-img" id="pvFig">
+          <img id="pvImg" src="images/v1.jpg" alt="Фото товара">
+          <figcaption class="zoom-hint" id="zoomHint">Наведите, чтобы рассмотреть ткань</figcaption>
+        </figure>
+      </div>
+
+      <div class="pd-info">
+        <div class="pd-bar">
+          <a class="pd-back" id="pdBack" href="#verh">← Верх</a>
+          <span class="sku" id="pvSku"></span>
+          <div class="pd-nav">
+            <span class="pd-pos" id="pdPos"></span>
+            <button class="ghost-btn" id="pvPrev" aria-label="Предыдущий товар">←</button>
+            <button class="ghost-btn" id="pvNext" aria-label="Следующий товар">→</button>
+          </div>
+        </div>
+        <h1 id="pvName"></h1>
+        <p class="pv-price" id="pvPrice"></p>
+        <p class="pv-desc" id="pvDesc"></p>
+        <dl class="pv-facts" id="pvFacts"></dl>
+        <div class="size-head">
+          <span>Размер</span>
+          <button class="link" id="chartBtn" aria-expanded="false" aria-controls="chart">Таблица размеров</button>
+        </div>
+        <div class="sizes" id="pvSizes" role="radiogroup" aria-label="Размер"></div>
+        <div class="chart" id="chart" hidden></div>
+        <p class="pv-err" id="pvErr" role="alert"></p>
+        <button class="cta" id="pvAdd">Добавить в корзину</button>
+        <p class="pv-note">Шьём партиями по 120 штук. Примерка при курьере.</p>
+        <div class="pv-more" id="pvMore"></div>
+        <div class="pair">
+          <h2>С чем носить</h2>
+          <p id="pvPairNote"></p>
+          <div class="pair-row" id="pvPair"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="pd-rel" aria-labelledby="relTitle">
+      <h2 id="relTitle">Ещё из этой категории</h2>
+      <div class="grid rel" id="pdRelated"></div>
+    </section>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p class="foot-mark">SHOV<sup lang="he">שוב</sup></p>
+    <div>
+      <h3>Доставка</h3>
+      <p>По Израилю бесплатно, 2–4 рабочих дня. Возврат в течение 30 дней.</p>
+    </div>
+    <div>
+      <h3>Контакты</h3>
+      <p>hello@shov.example<br>Тель-Авив</p>
+    </div>
+  </div>
+  <p class="wrap credit">Демонстрационный магазин: бренд, модели и цены вымышленные, заказы никуда не отправляются. Фото трикотажа сгенерированы в Canva, фото джинсов и обуви — Unsplash.</p>
+</footer>
+
+<!-- Корзина -->
+<div class="veil" id="veil" hidden></div>
+<aside class="cart" id="cart" aria-label="Корзина" aria-hidden="true" inert>
+  <div class="cart-head">
+    <h2>Корзина</h2>
+    <button class="ghost-btn" id="cartClose" aria-label="Закрыть корзину">✕</button>
+  </div>
+  <ul class="lines" id="lines"></ul>
+  <div class="cart-foot" id="cartFoot">
+    <dl class="sum">
+      <div><dt>Товары</dt><dd id="sumItems"></dd></div>
+      <div><dt>Доставка по Израилю</dt><dd>Бесплатно</dd></div>
+      <div class="sum-total"><dt>Итого</dt><dd id="sumTotal"></dd></div>
+    </dl>
+    <button class="cta" id="checkout">Оформить заказ</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
